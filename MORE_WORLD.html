@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rira World</title>
+<!-- MORE_WORLD.html : one door frame for every other world (28 Dec 2026). The world itself is not changed: it runs in the frame, on top is one button that leads back to the same spot in Rira World. -->
+<style>html,body{margin:0;height:100%;background:#cfdde6;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}#b{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;background:#d23c2a;color:#fff;border:3px solid #fff6dc;border-radius:2em;padding:.4em 1.1em;font:800 clamp(18px,1.6vw,28px) "Baloo Da 2","Trebuchet MS",sans-serif;cursor:pointer;box-shadow:0 4px 16px #0006}#b:hover{background:#e6503c}#w{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:800 clamp(24px,3vw,46px) "Baloo Da 2","Trebuchet MS",sans-serif;color:#4a2a10}</style>
+<div id="w"></div><button id="b">🏠 Back to Rira</button>
+<script>
+const q=new URLSearchParams(location.search),ok=s=>/^[A-Z0-9_]+\.html$/.test(s||''),w=q.get('w'),home=ok(q.get('h'))?q.get('h'):'ERA_BIG_WORLD.html',B=document.getElementById('b'),W=document.getElementById('w');
+const back=()=>{const p=new URLSearchParams({at:'back'});for(const k of['x','y','z','a'])if(q.get(k)!==null&&isFinite(q.get(k)))p.set(k,q.get(k));W.textContent='Back to Rira ...';document.querySelector('iframe')?.remove();location.href=home+'?'+p};
+B.onclick=back;W.textContent=ok(w)?(q.get('n')||'')+' ...':'This world is not here.';document.title=q.get('n')||'Rira World';
+if(q.get('at'))Object.assign(B.style,{top:'auto',bottom:'16px',left:'16px',transform:'none'});      // the games have their numbers at the top
+const IS={HAT_ISLAND:'hat',DRUM_ISLAND:'drum',GUITAR_ISLAND:'guitar',GUITAR_NEW_LOOK:'guitar',ORGAN_ISLAND:'organ',TRUMPET_ISLAND:'trumpet',SAX_ISLAND:'sax',BELL_CAP_ISLAND:'bellcap',STAGE_ISLAND:'stage'}[(w||'').replace('.html','')];if(IS)location.replace('ERA_BIG_WORLD.html?at='+IS);else if(ok(w)){const f=document.createElement('iframe');f.allow='autoplay; fullscreen';const at=q.get('at');f.src=w+(/^[a-z]+$/.test(at||'')?'?at='+at:'');f.onload=()=>{W.textContent='';f.focus();f.contentWindow?.focus()};document.body.insertBefore(f,B)}
+</script></html>
